@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testamenta sagatavošanas palīgs</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Testamenta sagatavošanas palīgs</h1>
+            <p class="subtitle">Privāta rokraksta testamenta teksta sagatavošana</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="0">
+                <span class="step-number">1</span>
+                <span class="step-label">Sākums</span>
+            </div>
+            <div class="progress-step" data-step="1">
+                <span class="step-number">2</span>
+                <span class="step-label">Testators</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <span class="step-number">3</span>
+                <span class="step-label">Mantinieki</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <span class="step-number">4</span>
+                <span class="step-label">Sadalījums</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <span class="step-number">5</span>
+                <span class="step-label">Papildus</span>
+            </div>
+            <div class="progress-step" data-step="5">
+                <span class="step-number">6</span>
+                <span class="step-label">Rezultāts</span>
+            </div>
+        </div>
+
+        <main class="wizard-content">
+            <!-- Step 0: Introduction & Disclaimer -->
+            <section class="wizard-step active" data-step="0">
+                <h2>Svarīga informācija pirms sākšanas</h2>
+
+                <div class="warning-box">
+                    <h3>Šis rīks NERADA juridiski spēkā esošu testamentu</h3>
+                    <p>Saskaņā ar Latvijas Civillikumu, privātam testamentam ir jābūt <strong>pilnībā uzrakstītam ar roku</strong> pašam testatoram. Drukāti vai elektroniski parakstīti testamenti nav spēkā.</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Ko šis rīks dara:</h3>
+                    <ul>
+                        <li>Palīdz jums sagatavot testamenta tekstu</li>
+                        <li>Strukturē informāciju atbilstoši juridiskajām prasībām</li>
+                        <li>Ģenerē tekstu, ko jūs <strong>pārrakstīsiet ar roku</strong></li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>Ko jums būs jādara pēc tam:</h3>
+                    <ul>
+                        <li>Pārrakstīt visu tekstu ar roku uz tīras lapas</li>
+                        <li>Parakstīties ar pilnu parakstu</li>
+                        <li>Norādīt datumu (obligāti)</li>
+                        <li>Glabāt oriģinālu drošā vietā</li>
+                    </ul>
+                </div>
+
+                <div class="disclaimer-box">
+                    <h3>Atruna</h3>
+                    <p>Šis rīks sniedz tikai informatīvu palīdzību un <strong>neaizstāj juridisku konsultāciju</strong>. Sarežģītos mantojuma jautājumos (piemēram, uzņēmumu mantošana, starptautiski aspekti, neatņemamās daļas) iesakām konsultēties ar notāru vai juristu.</p>
+                    <p>Rīka veidotāji neuzņemas atbildību par testamenta juridisko spēkā esamību.</p>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="accept-disclaimer">
+                        <span>Es saprotu, ka šis rīks tikai palīdz sagatavot tekstu, un man pašam būs jāuzraksta testaments ar roku, lai tas būtu spēkā.</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Step 1: Testator Information -->
+            <section class="wizard-step" data-step="1">
+                <h2>Testatora dati</h2>
+                <p class="step-description">Ievadiet savas personas datus. Šī informācija būs testamenta sākumā.</p>
+
+                <div class="form-group">
+                    <label for="testator-name">Vārds un uzvārds *</label>
+                    <input type="text" id="testator-name" placeholder="Jānis Bērziņš" required>
+                    <span class="help-text">Pilns vārds, kā norādīts personu apliecinošā dokumentā</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="testator-id">Personas kods *</label>
+                    <input type="text" id="testator-id" placeholder="123456-12345" maxlength="12">
+                    <span class="help-text">Formāts: 123456-12345</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="testator-address">Deklarētā dzīvesvieta</label>
+                    <textarea id="testator-address" rows="2" placeholder="Brīvības iela 1-1, Rīga, LV-1001"></textarea>
+                    <span class="help-text">Pilna adrese (nav obligāta, bet ieteicama identifikācijai)</span>
+                </div>
+            </section>
+
+            <!-- Step 2: Beneficiaries -->
+            <section class="wizard-step" data-step="2">
+                <h2>Mantinieki</h2>
+                <p class="step-description">Pievienojiet personas, kurām vēlaties atstāt mantojumu. Varat pievienot vairākus mantiniekus.</p>
+
+                <div class="mandatory-share-warning">
+                    <h4>Svarīgi: Neatņemamā daļa (Civillikuma 422.-427.pants)</h4>
+                    <p>Latvijas likums paredz, ka noteiktiem radiniekiem ir tiesības uz <strong>neatņemamo daļu</strong> neatkarīgi no testamenta satura:</p>
+                    <ul>
+                        <li><strong>Lejupējie (bērni, mazbērni)</strong> — puse no likumiskās mantojuma daļas</li>
+                        <li><strong>Laulātais</strong> — puse no likumiskās mantojuma daļas</li>
+                        <li><strong>Vecāki</strong> — noteiktos gadījumos, ja nav lejupējo</li>
+                    </ul>
+                    <p>Šīs tiesības <strong>nevar pilnībā atcelt ar testamentu</strong>. Ja vēlaties kādu izslēgt no mantojuma vai samazināt viņa daļu, konsultējieties ar notāru par juridiskajām sekām.</p>
+                </div>
+
+                <div id="beneficiaries-list">
+                    <!-- Beneficiaries will be added here dynamically -->
+                </div>
+
+                <button type="button" class="btn btn-secondary" id="add-beneficiary">
+                    + Pievienot mantinieku
+                </button>
+
+                <!-- Template for beneficiary form -->
+                <template id="beneficiary-template">
+                    <div class="beneficiary-card" data-index="">
+                        <div class="beneficiary-header">
+                            <span class="beneficiary-number">Mantinieks #1</span>
+                            <button type="button" class="btn-remove" title="Noņemt">×</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Vārds un uzvārds *</label>
+                            <input type="text" class="beneficiary-name" placeholder="Anna Liepiņa" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Personas kods</label>
+                                <input type="text" class="beneficiary-id" placeholder="123456-12345" maxlength="12">
+                            </div>
+                            <div class="form-group">
+                                <label>Radniecība / attiecības</label>
+                                <select class="beneficiary-relation">
+                                    <option value="">— Izvēlieties —</option>
+                                    <option value="laulātais/laulātā">Laulātais/laulātā</option>
+                                    <option value="dēls">Dēls</option>
+                                    <option value="meita">Meita</option>
+                                    <option value="mazdēls">Mazdēls</option>
+                                    <option value="mazmeita">Mazmeita</option>
+                                    <option value="brālis">Brālis</option>
+                                    <option value="māsa">Māsa</option>
+                                    <option value="māte">Māte</option>
+                                    <option value="tēvs">Tēvs</option>
+                                    <option value="draugs/draudzene">Draugs/draudzene</option>
+                                    <option value="cits">Cits</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Piezīmes (neobligāti)</label>
+                            <input type="text" class="beneficiary-notes" placeholder="Piemēram: dzīvo Vācijā">
+                        </div>
+                    </div>
+                </template>
+            </section>
+
+            <!-- Step 3: Asset Distribution -->
+            <section class="wizard-step" data-step="3">
+                <h2>Mantojuma sadalījums</h2>
+                <p class="step-description">Norādiet, kā vēlaties sadalīt savu mantu. Varat izvēlēties vienkāršu vai detalizētu pieeju.</p>
+
+                <div class="distribution-type">
+                    <label class="radio-card">
+                        <input type="radio" name="distribution-type" value="simple" checked>
+                        <div class="radio-card-content">
+                            <strong>Vienkāršais variants</strong>
+                            <p>Viss mantojums tiek sadalīts starp mantinikiem vienādās vai norādītās daļās</p>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="distribution-type" value="detailed">
+                        <div class="radio-card-content">
+                            <strong>Detalizētais variants</strong>
+                            <p>Konkrētas mantas vai summas tiek novēlētas konkrētiem mantinikiem</p>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Simple distribution -->
+                <div id="simple-distribution" class="distribution-section">
+                    <h3>Mantojuma daļas</h3>
+                    <p class="help-text">Norādiet katram mantiniekam daļu procentos vai kā daļskaitli (piemēram, 50% vai 1/2). Kopējai summai jābūt 100%.</p>
+                    <div id="simple-shares-list">
+                        <!-- Will be populated based on beneficiaries -->
+                    </div>
+                    <div class="shares-total">
+                        Kopā: <span id="shares-total-value">0</span>%
+                    </div>
+                </div>
+
+                <!-- Detailed distribution -->
+                <div id="detailed-distribution" class="distribution-section" style="display: none;">
+                    <h3>Konkrēti novēlējumi</h3>
+                    <p class="help-text">Pievienojiet konkrētas mantas un norādiet, kam tās tiek novēlētas.</p>
+
+                    <div id="bequests-list">
+                        <!-- Bequests will be added here -->
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" id="add-bequest">
+                        + Pievienot novēlējumu
+                    </button>
+
+                    <template id="bequest-template">
+                        <div class="bequest-card" data-index="">
+                            <div class="bequest-header">
+                                <span class="bequest-number">Novēlējums #1</span>
+                                <button type="button" class="btn-remove" title="Noņemt">×</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Manta vai summa *</label>
+                                <input type="text" class="bequest-item" placeholder="Piemēram: Dzīvoklis Rīgā, Brīvības ielā 1-1">
+                            </div>
+                            <div class="form-group">
+                                <label>Novēlēt *</label>
+                                <select class="bequest-beneficiary">
+                                    <option value="">— Izvēlieties mantinieku —</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Papildu nosacījumi (neobligāti)</label>
+                                <input type="text" class="bequest-condition" placeholder="Piemēram: ar nosacījumu, ka...">
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="form-group residual-estate">
+                        <h4>Atlikusī manta</h4>
+                        <p class="help-text">Norādiet, kam pienākas visa pārējā manta, kas nav konkrēti novēlēta.</p>
+                        <select id="residual-beneficiary">
+                            <option value="">— Izvēlieties mantinieku —</option>
+                            <option value="equal">Sadalīt vienādi starp visiem mantinikiem</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Additional Provisions -->
+            <section class="wizard-step" data-step="4">
+                <h2>Papildu noteikumi</h2>
+                <p class="step-description">Šie noteikumi nav obligāti, bet var būt noderīgi.</p>
+
+                <!-- Executor -->
+                <div class="optional-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="has-executor">
+                        <span>Vēlos norādīt testamenta izpildītāju</span>
+                    </label>
+                    <div class="optional-content" id="executor-section" style="display: none;">
+                        <div class="form-group">
+                            <label>Izpildītāja vārds un uzvārds</label>
+                            <input type="text" id="executor-name" placeholder="Pēteris Kalniņš">
+                        </div>
+                        <div class="form-group">
+                            <label>Izpildītāja personas kods</label>
+                            <input type="text" id="executor-id" placeholder="123456-12345" maxlength="12">
+                        </div>
+                        <div class="form-group">
+                            <label>Izpildītāja pienākumu apraksts (neobligāti)</label>
+                            <textarea id="executor-duties" rows="2" placeholder="Piemēram: pārdot nekustamo īpašumu un sadalīt ieņēmumus"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Funeral wishes -->
+                <div class="optional-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="has-funeral-wishes">
+                        <span>Vēlos norādīt bēru vēlmes</span>
+                    </label>
+                    <div class="optional-content" id="funeral-section" style="display: none;">
+                        <div class="form-group">
+                            <label>Bēru vēlmes</label>
+                            <textarea id="funeral-wishes" rows="3" placeholder="Piemēram: vēlos tikt kremēts un pelnus izkaisīt jūrā"></textarea>
+                            <span class="help-text">Šīs vēlmes nav juridiski saistošas, bet informē tuviniekus par jūsu vēlmēm.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special conditions -->
+                <div class="optional-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="has-conditions">
+                        <span>Vēlos pievienot īpašus nosacījumus</span>
+                    </label>
+                    <div class="optional-content" id="conditions-section" style="display: none;">
+                        <div class="form-group">
+                            <label>Īpaši nosacījumi vai vēlmes</label>
+                            <textarea id="special-conditions" rows="3" placeholder="Piemēram: mantojums stājas spēkā tikai pēc augstskolas beigšanas"></textarea>
+                            <span class="help-text">Sarežģītu nosacījumu gadījumā ieteicams konsultēties ar juristu.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revocation clause -->
+                <div class="info-box info-box-small">
+                    <strong>Par iepriekšējiem testamentiem:</strong> Jaunāks testaments automātiski atceļ iepriekšējos. Ģenerētajā tekstā tiks iekļauta frāze par iepriekšējo testamentu atcelšanu.
+                </div>
+            </section>
+
+            <!-- Step 5: Result -->
+            <section class="wizard-step" data-step="5">
+                <h2>Sagatavotais testamenta teksts</h2>
+
+                <div class="warning-box warning-box-critical">
+                    <h3>Šis teksts NAV spēkā esošs testaments</h3>
+                    <p>Lai testaments būtu juridiski spēkā, jums tas <strong>pilnībā jāpārraksta ar roku</strong>.</p>
+                    <ol>
+                        <li>Paņemiet tīru baltu lapu un pildspalvu</li>
+                        <li>Pārrakstiet <strong>visu tekstu ar roku</strong> — katru vārdu</li>
+                        <li>Rakstiet salasāmi, bez svītrojumiem un labojumiem</li>
+                        <li>Beigās <strong>obligāti</strong> norādiet datumu un parakstieties</li>
+                    </ol>
+                    <p class="warning-emphasis">Drukāts vai kopēts teksts nav derīgs. Tikai rokraksts.</p>
+                </div>
+
+                <!-- Risk Analysis Section -->
+                <div id="risk-analysis" class="risk-analysis-container">
+                    <div class="risk-analysis-header">
+                        <h3>Riska analīze</h3>
+                        <p class="risk-analysis-subtitle">Iespējamās juridiskās problēmas, kas konstatētas jūsu testamentā</p>
+                    </div>
+                    <div id="risk-items" class="risk-items">
+                        <!-- Risk items will be populated by JS -->
+                    </div>
+                    <div id="no-risks" class="no-risks" style="display: none;">
+                        <span class="no-risks-icon">✓</span>
+                        <p>Nav konstatētas acīmredzamas juridiskas problēmas. Tomēr tas negarantē testamenta spēkā esamību.</p>
+                    </div>
+                </div>
+
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>Teksts pārrakstīšanai ar roku</h3>
+                        <button type="button" class="btn btn-small" id="copy-text">Kopēt tekstu</button>
+                    </div>
+                    <div id="generated-text" class="generated-text">
+                        <!-- Generated will text will appear here -->
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>Pēc pārrakstīšanas ar roku</h3>
+                    <ul>
+                        <li>Pārliecinieties, ka datums un paraksts ir uzrakstīti ar roku</li>
+                        <li>Glabājiet rokraksta oriģinālu drošā, bet atrodamā vietā</li>
+                        <li>Informējiet uzticamu personu par testamenta atrašanās vietu</li>
+                        <li>Ja vēlaties mainīt testamentu — iznīciniet veco un uzrakstiet pilnīgi jaunu</li>
+                    </ul>
+                </div>
+
+                <!-- Notary Handoff Section -->
+                <div class="notary-section">
+                    <h3>Vai apsvērt notariālu testamentu?</h3>
+                    <p class="notary-intro">Privāts rokraksta testaments ir vienkāršākais veids, bet notariāls testaments piedāvā papildu drošību.</p>
+
+                    <div class="notary-comparison">
+                        <div class="comparison-column">
+                            <h4>Privāts rokraksta testaments</h4>
+                            <ul class="comparison-list pros">
+                                <li>Bez maksas</li>
+                                <li>Var sastādīt jebkurā laikā</li>
+                                <li>Pilnīga privātuma</li>
+                            </ul>
+                            <ul class="comparison-list cons">
+                                <li>Var pazust vai tikt iznīcināts</li>
+                                <li>Vieglāk apstrīdēt tiesā</li>
+                                <li>Nav garantētas juridiskas pareizības</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-column">
+                            <h4>Notariāls testaments</h4>
+                            <ul class="comparison-list pros">
+                                <li>Glabājas Testamentu reģistrā</li>
+                                <li>Juridiski pārbaudīts</li>
+                                <li>Grūtāk apstrīdēt</li>
+                                <li>Notārs izskaidro sekas</li>
+                            </ul>
+                            <ul class="comparison-list cons">
+                                <li>Maksas pakalpojums</li>
+                                <li>Jāpiesakās vizītei</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="notary-recommendation" id="notary-recommendation">
+                        <!-- Will be populated by JS based on risk analysis -->
+                    </div>
+
+                    <div class="notary-cta">
+                        <p>Latvijas Zvērinātu notāru padome:</p>
+                        <a href="https://www.notary.lv" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            notary.lv — Atrast notāru
+                        </a>
+                    </div>
+                </div>
+
+                <div class="disclaimer-box">
+                    <h3>Juridiskā atruna</h3>
+                    <p>Šis rīks sniedz tikai informatīvu palīdzību un <strong>nerada juridiski spēkā esošu dokumentu</strong>.</p>
+                    <p>Ģenerētais teksts ir paraugs, kas jāpārraksta pilnībā ar roku, lai privāts testaments būtu spēkā saskaņā ar Latvijas Civillikumu.</p>
+                    <p>Rīka veidotāji <strong>neuzņemas nekādu atbildību</strong> par testamenta juridisko spēkā esamību, satura pareizību vai jebkādām sekām, kas izriet no šī rīka lietošanas.</p>
+                    <p><strong>Sarežģītos gadījumos vienmēr konsultējieties ar notāru vai juristu.</strong></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="wizard-footer">
+            <button type="button" class="btn btn-secondary" id="btn-prev" disabled>
+                ← Atpakaļ
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next" disabled>
+                Turpināt →
+            </button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
