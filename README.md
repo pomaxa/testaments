@@ -2,6 +2,8 @@
 
 Bezmaksas tīmekļa rīks privāta rokraksta testamenta teksta sagatavošanai saskaņā ar Latvijas likumdošanu.
 
+**[Demo: pomaxa.github.io/testaments](https://pomaxa.github.io/testaments)**
+
 ## Svarīgi
 
 **Šis rīks NERADA juridiski spēkā esošu testamentu.**
@@ -53,6 +55,8 @@ MIT
 # Will Preparation Assistant (English)
 
 A free web tool for preparing private handwritten will text under Latvian law.
+
+**[Demo: pomaxa.github.io/testaments](https://pomaxa.github.io/testaments)**
 
 ## Important
 
